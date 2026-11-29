@@ -189,7 +189,6 @@ export default function Home() {
           code: error.code,
           details: error.details,
           hint: error.hint,
-          status: error.status,
         });
 
         setProductsError(
