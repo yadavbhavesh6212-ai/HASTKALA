@@ -182,7 +182,16 @@ export default function Home() {
       if (cancelled) return;
 
       if (error) {
-        console.error("Could not load HASTKALA products:", error);
+        // Log individual fields because some browser consoles display the
+        // Supabase error object as an empty object.
+        console.error("Could not load HASTKALA products:", {
+          message: error.message,
+          code: error.code,
+          details: error.details,
+          hint: error.hint,
+          status: error.status,
+        });
+
         setProductsError(
           "Products could not be loaded. Please refresh the page."
         );
